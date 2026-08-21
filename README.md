@@ -4,21 +4,50 @@ Plugin [opencli](https://github.com/jackwener/opencli) per l'Albo Pretorio dell'
 
 Nessun login, nessun browser: solo HTTP GET. Lo storico usa l'export CSV annuale in formato aperto del sito.
 
-## Prerequisiti
+## Installazione (passo per passo)
 
-- Node.js >= 20 e opencli >= 1.8.6: `npm install -g @jackwener/opencli`
-- Per i **7 comandi GET** (`list`, `detail`, `docs`, `tipi`, `tipo`, `search`, `csv`): nessun browser, nessun login.
-- Per **`storico`** (ricerca su più anni): serve il browser reale — estensione opencli su Chrome (https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk) e `opencli doctor` ok. Il WAF del sito rifiuta i client non-browser su quella ricerca.
+Serve **opencli** (il runner). Se non lo hai mai installato:
 
-## Installazione
+**1. Installa Node.js >= 20** (se manca): <https://nodejs.org/>
 
-Da GitHub (consigliata, aggiornamenti con `opencli plugin update --all`):
+**2. Installa opencli** (da terminale):
+
+```bash
+npm install -g @jackwener/opencli
+```
+
+Verifica che sia partito:
+
+```bash
+opencli --version          # deve stampare una versione (es. 1.8.6)
+opencli doctor             # "Everything looks good"
+```
+
+> Se usi macOS o Windows, in alternativa c'è l'app desktop OpenCLIApp che installa e gestisce il comando `opencli` da sola: <https://opencli.info/download>.
+
+**3. Installa il plugin** (da qualsiasi directory):
 
 ```bash
 opencli plugin install github:aborruso/opencli-plugin-albo-asl-taranto
 ```
 
-In locale (sviluppo):
+**4. Prova subito** (dati reali dell'albo, nessun login):
+
+```bash
+opencli asl-taranto list --limit 5
+```
+
+Vedi la sezione Comandi qui sotto per il resto.
+
+> **`storico` (ricerca su più anni) richiede anche il browser reale**: estensione opencli su Chrome (<https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk>) e `opencli doctor` che risponde "Everything looks good". Serve perché il WAF del sito rifiuta i client non-browser su quella ricerca. Gli altri 7 comandi funzionano senza browser.
+
+**Aggiornare il plugin** (quando esce una nuova versione):
+
+```bash
+opencli plugin update --all
+```
+
+**Sviluppare in locale** (invece del passo 3):
 
 ```bash
 cd ~/git/idee/albo-asl-taranto
