@@ -10,7 +10,7 @@ Plugin opencli per https://servizionline.asl.taranto.it/openweb/albo/albo_pretor
   - GET `albo_pretorio.php` → tabella `#tabella_albo`, 15 righe/pagina; paginazione GET con cookie sessione + CSRF (entrambi da una prima GET).
   - GET `albo_dettagli.php?id=N` → blocchi label/strong + allegati (`doc.php`, `.p7m`).
   - GET `albo_pretorio_tipologia.php?tipologia=N` → filtro tipologia (9 righe per tip=17).
-  - GET `csv.php?anno=YYYY&tipoatto=T` → 302 → `/openweb/data/csv/albo[T]<anno>.csv` (4689 righe anno 2026).
+  - GET `csv.php?anno=YYYY&tipoatto=T` → 302 → `/openweb/data/csv/albo[T]<anno>.csv` (4359 record anno 2026 (aggiornato almeno giornalmente)).
   - WAF Radware (`__uzm*`, `SSJSConnectorObj`): POST del form ricerca → 400 per client non-browser. La ricerca usa quindi l'export CSV ufficiale con filtro client-side.
 - CSV: quoting RFC4180 (virgole dentro Oggetto) → mini-parser dedicato, nessuna dipendenza di terze parti.
 
