@@ -33,6 +33,10 @@ opencli asl-taranto tipo <id> [--page N]
 # Ricerca nello storico annuale (export CSV ufficiale, 2018+)
 opencli asl-taranto search [--anno YYYY] [--oggetto X] [--tipo X] [--from yyyy-mm-dd] [--to yyyy-mm-dd] [--limit 50]
 
+# Ricerca nello storico completo (più anni) via form del sito — richiede il browser
+# reale (le richieste HTTP pure sono filtrate dal WAF): usa il tuo Chrome con l'estensione opencli.
+opencli asl-taranto storico --oggetto incarico --from 2024-03-01 --to 2024-03-31
+
 # Export annuale completo; per salvare su file:
 opencli asl-taranto csv [--anno YYYY] [--tipoatto 17] [-f csv] > albo2026.csv
 ```
@@ -41,11 +45,14 @@ opencli asl-taranto csv [--anno YYYY] [--tipoatto 17] [-f csv] > albo2026.csv
 
 - Il sito sta dietro un WAF anti-bot che rifiuta i POST da client non-browser: la ricerca è quindi un filtro client-side sul CSV ufficiale, non una replica del form.
 - La paginazione del sito richiede cookie di sessione + token CSRF: il plugin li ottiene in automatico con una prima GET.
+- Gli **allegati (PDF/.p7m) sono serviti solo finché l'atto è in pubblicazione**: per gli atti scaduti il sito non li espone (né su `albo_dettagli_full.php`). Da qui il limite: `docs` funziona solo sugli atti correnti.
+- `storico` richiede il browser reale (extension opencli collegata): il CSRF del form dello storico è iniettato via JS e il WAF rifiuta i client non-browser su quella ricerca.
 - Output disponibili con `-f table|json|yaml|csv` (standard opencli).
 
 ## Struttura
 
 - `shared.js` — helper: sessione/CSRF, parser HTML tabelle e dettaglio, parser CSV RFC4180
-- `list.js` `detail.js` `docs.js` `tipi.js` `tipo.js` `search.js` `csv.js` — comandi
+- `list.js` `detail.js` `docs.js` `tipi.js` `tipo.js` `search.js` `csv.js` — comandi GET-only
+- `storico.js` — ricerca storica multiplo via browser reale (browser: true, CSRF da JS)
 - `tasks/todo.md` — piano di lavoro con strategy note
 - Memoria sito (endpoint verificati): `~/.opencli/sites/asl-taranto/`
