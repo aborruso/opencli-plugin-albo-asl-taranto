@@ -14,7 +14,7 @@ cli({
     strategy: Strategy.PUBLIC,
     browser: false,
     args: [
-        { name: 'anno', type: 'int', default: 2026, help: 'Anno (default: anno corrente)' },
+        { name: 'anno', type: 'int', default: new Date().getFullYear(), help: 'Anno (default: anno corrente)' },
         { name: 'oggetto', type: 'string', default: '', help: 'Filtro testo sull\'oggetto (sottostringa, case-insensitive)' },
         { name: 'tipo', type: 'string', default: '', help: 'Filtro sulla tipologia di atto (sottostringa, es. DETERMINAZIONI)' },
         { name: 'from', type: 'string', default: '', help: 'Inizio pubblicazione da yyyy-mm-dd (o dd/mm/yyyy)' },

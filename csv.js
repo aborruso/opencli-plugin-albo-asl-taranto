@@ -13,7 +13,7 @@ cli({
     strategy: Strategy.PUBLIC,
     browser: false,
     args: [
-        { name: 'anno', type: 'int', default: 2026, help: 'Anno (default: anno corrente; disponibile dal 2018)' },
+        { name: 'anno', type: 'int', default: new Date().getFullYear(), help: 'Anno (default: anno corrente; disponibile dal 2018)' },
         { name: 'tipoatto', type: 'string', default: '', help: 'Id numerico tipologia per il file dedicato (es. 17); vuoto = tutti' },
         { name: 'limit', type: 'int', default: 0, help: 'Massimo numero di righe; 0 = tutte' },
     ],

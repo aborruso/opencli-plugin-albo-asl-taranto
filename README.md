@@ -4,13 +4,26 @@ Plugin [opencli](https://github.com/jackwener/opencli) per l'Albo Pretorio dell'
 
 Nessun login, nessun browser: solo HTTP GET. Lo storico usa l'export CSV annuale in formato aperto del sito.
 
+## Prerequisiti
+
+- Node.js >= 20 e opencli >= 1.8.6: `npm install -g @jackwener/opencli`
+- Per i **7 comandi GET** (`list`, `detail`, `docs`, `tipi`, `tipo`, `search`, `csv`): nessun browser, nessun login.
+- Per **`storico`** (ricerca su più anni): serve il browser reale — estensione opencli su Chrome (https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk) e `opencli doctor` ok. Il WAF del sito rifiuta i client non-browser su quella ricerca.
+
 ## Installazione
 
+Da GitHub (consigliata, aggiornamenti con `opencli plugin update --all`):
+
 ```bash
-opencli plugin install file:///home/aborruso/git/idee/albo-asl-taranto
+opencli plugin install github:aborruso/opencli-plugin-albo-asl-taranto
 ```
 
-(Il plugin è un symlink: le modifiche in questa directory sono subito attive.)
+In locale (sviluppo):
+
+```bash
+cd ~/git/idee/albo-asl-taranto
+opencli plugin install file://$(pwd)
+```
 
 ## Comandi
 
