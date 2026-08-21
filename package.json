@@ -1,0 +1,9 @@
+{
+  "name": "opencli-plugin-asl-taranto",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Albo Pretorio dell'ASL di Taranto",
+  "peerDependencies": {
+    "@jackwener/opencli": ">=1.8.6"
+  }
+}

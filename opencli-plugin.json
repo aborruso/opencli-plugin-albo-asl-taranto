@@ -1,0 +1,6 @@
+{
+  "name": "asl-taranto",
+  "version": "0.1.0",
+  "description": "Albo Pretorio dell'ASL di Taranto",
+  "opencli": ">=1.8.6"
+}
