@@ -1,5 +1,13 @@
 # LOG
 
+## 2026-08-23
+
+- Aggiunto comando `info` (GET, no browser): `pagine`, `attiPerPagina`, `attiInPubblicazione`, `progressivoPiuRecente`. Nasce da una richiesta d'uso: chi automatizza scopriva il numero di pagine solo sbagliando (`--page 9999` → "disponibili 1-12"), perché il dato era calcolato ma esposto solo dentro l'errore.
+- `maxPage()` estratto in `shared.js` e riusato da `fetchListPage`: logica di paginazione in un punto solo.
+- Smentita una discrepanza sospettata tra progressivo (4359) e righe CSV (4690): `wc -l` contava righe fisiche, il campo `oggetto` ha a capo dentro le virgolette. I record 2026 sono 4359, il conteggio in `c95cc11` era corretto.
+- Difetti della sorgente rilevati con duckdb sull'export 2026 (non del plugin, lasciati come sono): 30 record senza `numeroAtto`; 45 righe con `tipo|numeroAtto` ripetuto, alcune identiche su tutti i campi.
+- `progressivoPiuRecente` non è il totale annuo: coincide finché l'atto più recente è in pubblicazione. Per il totale resta `csv`.
+
 ## 2026-08-21
 
 - Aggiunto comando `storico` (browser: true): ricerca sullo storico completo (tutti gli anni) usando il form del sito nel browser reale via opencli. Il form è GET con CSRF iniettato da JS; fetch same-origin dal browser (credentials:'include') passa il WAF. Verificato su marzo 2024 (es. id 28313).

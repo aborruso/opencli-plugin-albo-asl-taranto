@@ -18,6 +18,7 @@ Plugin opencli per https://servizionline.asl.taranto.it/openweb/albo/albo_pretor
 
 | Comando | Fonte | Note |
 |---|---|---|
+| `info` | `albo_pretorio.php` + tipologie | quantità da leggere prima di iterare |
 | `list` | `albo_pretorio.php` | atti in pubblicazione, `--page`, `--limit` |
 | `detail <id>` | `albo_dettagli.php?id=` | campi atto + nomi allegati |
 | `docs <id>` | `albo_dettagli.php?id=` | una riga per allegato, con URL |
@@ -39,3 +40,41 @@ Plugin opencli per https://servizionline.asl.taranto.it/openweb/albo/albo_pretor
 
 - La paginazione di `tipo` preserva `tipologia` nei link? Verificato in fase test (sì: i link contengono `tipologia`).
 - Il file CSV per-tipologia ha la stessa intestazione? Verificato in fase test (sì: `Tipo,numero atto,...`).
+
+## Fase — comando `info` (richiesta utente, vocale 2026-08-23)
+
+Motivazione: chi automatizza deve conoscere le quantità *prima* di ciclare. Oggi il numero
+di pagine si scopre solo sbagliando (`--page 9999` → "disponibili 1-12"): il dato è già
+calcolato da `paginationLinks()` ma esposto solo dentro un `EmptyResultError`.
+
+- [x] `info.js`: comando senza argomenti, `Strategy.PUBLIC`, `browser: false`
+      → verify: `opencli asl-taranto info` restituisce una riga
+- [x] Campi: `pagine` (max da `paginationLinks`), `attiPerPagina` (righe pagina 1),
+      `attiInPubblicazione` (somma conteggi da `albo_pretorio_tipologia.php`),
+      `ultimoProgressivo` (primo record della pagina 1)
+      → verify: `pagine` == 12 e `attiInPubblicazione` coerente con `tipi`
+- [x] `maxPage()` estratto in `shared.js`, riusato da `fetchListPage` (nessuna logica duplicata)
+      → verify: `list --page 9999` continua a dare "disponibili 1-N"
+- [x] README: riga comando + nota "usalo prima di ciclare"
+      → verify: `opencli asl-taranto info` nell'elenco comandi
+
+### Non fare (deciso)
+- Niente totale annuo dentro `info`: richiederebbe scaricare il CSV. Resta `csv`/`search`.
+
+### Verificato sul campo (2026-08-23)
+- Nessuna discrepanza 4359/4690: `wc -l` contava righe fisiche, il campo `oggetto` ha
+  a capo dentro le virgolette. Record reali 2026 = 4359 = `numeroProgressivo` più recente.
+  Il conteggio in `c95cc11` era corretto.
+- `docs <id>` elenca già tutti gli allegati in una chiamata: non serve alcun conteggio a monte.
+- Difetti della sorgente (non del plugin, da non "correggere"): 30 record senza `numeroAtto`;
+  45 righe con `tipo|numeroAtto` ripetuto, di cui alcune identiche su tutti i campi.
+
+### Review (2026-08-23)
+- `info` → `pagine: 12, attiPerPagina: 15, attiInPubblicazione: 179, progressivoPiuRecente: 2026/0004359`.
+- Somma tipologie verificata contro la finestra implicata dalla paginazione (11 pagine piene + ultima
+  parziale → 166-180): 179 ci sta, nessuna riga aggregata che raddoppi il conteggio.
+- `progressivoPiuRecente` è l'atto più recente *in pubblicazione*, non il totale annuo: coincidono oggi
+  ma non è un invariante (quando l'ultimo atto esce dalla pubblicazione smettono). Totale annuo → `csv`.
+- Costo: 2 GET (lista pagina 1 + tipologie). Scelta consapevole per avere il totale esatto invece di
+  una stima `pagine × 15`.
+- Nessuna regressione: `list --page 9999` continua a rispondere "disponibili 1-12".

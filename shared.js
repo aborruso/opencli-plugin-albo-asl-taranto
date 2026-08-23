@@ -138,6 +138,12 @@ export function paginationLinks(html) {
     return links;
 }
 
+/** Numero dell'ultima pagina della lista (1 se non c'è paginazione). */
+export function maxPage(html) {
+    const pages = paginationLinks(html);
+    return pages.size === 0 ? 1 : Math.max(1, ...pages.keys());
+}
+
 /**
  * Pagina N della lista (15 righe/pagina). La paginazione GET richiede i cookie
  * di sessione e il CSRF della stessa sessione: si carica la pagina 1 (che li
@@ -151,10 +157,9 @@ export async function fetchListPage(page, tipologiaId = null) {
     if (page <= 1) return first.html;
     const target = paginationLinks(first.html).get(page);
     if (!target) {
-        const maxPage = Math.max(0, ...paginationLinks(first.html).keys());
         throw new EmptyResultError(
             `asl-taranto pagina ${page}`,
-            `Pagina fuori intervallo (disponibili 1-${maxPage})`,
+            `Pagina fuori intervallo (disponibili 1-${maxPage(first.html)})`,
         );
     }
     const url = target.startsWith('http') ? target : `https://${HOST}${target}`;

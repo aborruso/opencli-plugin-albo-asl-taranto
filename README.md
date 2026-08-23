@@ -39,13 +39,31 @@ opencli asl-taranto list --limit 5
 
 Vedi la sezione Comandi qui sotto per il resto.
 
-> **`storico` (ricerca su più anni) richiede anche il browser reale**: estensione opencli su Chrome (<https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk>) e `opencli doctor` che risponde "Everything looks good". Serve perché il WAF del sito rifiuta i client non-browser su quella ricerca. Gli altri 7 comandi funzionano senza browser.
+> **`storico` (ricerca su più anni) richiede anche il browser reale**: estensione opencli su Chrome (<https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk>) e `opencli doctor` che risponde "Everything looks good". Serve perché il WAF del sito rifiuta i client non-browser su quella ricerca. Gli altri 8 comandi funzionano senza browser.
 
-**Aggiornare il plugin** (quando esce una nuova versione):
+**Aggiornare il plugin**:
 
 ```bash
 opencli plugin update --all
 ```
+
+Aggiorna tutti i plugin installati. Per aggiornare solo questo:
+
+```bash
+opencli plugin update asl-taranto
+```
+
+L'aggiornamento riscarica il repo e prende sempre l'ultimo commit pubblicato: non serve
+attendere un cambio di numero di versione. Per verificare che sia andato a buon fine,
+controlla che i comandi elencati includano quelli nuovi:
+
+```bash
+opencli plugin list
+opencli asl-taranto info      # presente dal 23/08/2026
+```
+
+Se `info` risponde "unknown command", l'aggiornamento non è stato applicato: reinstalla con
+`opencli plugin install github:aborruso/opencli-plugin-albo-asl-taranto`.
 
 **Sviluppare in locale** (invece del passo 3):
 
@@ -57,6 +75,9 @@ opencli plugin install file://$(pwd)
 ## Comandi
 
 ```bash
+# Quantità dell'Albo: da leggere prima di iterare (pagine, atti per pagina, totale)
+opencli asl-taranto info
+
 # Atti attualmente in pubblicazione (15 per pagina)
 opencli asl-taranto list [--page N] [--limit 15]
 
